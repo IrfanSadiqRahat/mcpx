@@ -11,7 +11,7 @@
     "build": "tsc",
     "dev": "tsx src/cli.ts",
     "start": "node dist/cli.js",
-    "test": "node --test --import tsx test/**/*.test.ts",
+    "test": "node --test --import tsx test/audit.test.ts test/registry.test.ts test/clients.test.ts",
     "lint": "tsc --noEmit",
     "prepublishOnly": "npm run build"
   },
