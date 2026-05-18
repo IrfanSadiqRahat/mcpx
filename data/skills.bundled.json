@@ -261,6 +261,22 @@
       "registry": "official"
     },
     {
+      "id": "google-workspace",
+      "name": "Google Workspace (GWS)",
+      "description": "Manage Gmail, Drive, Docs, Sheets, Slides, Calendar, Contacts via the gws CLI",
+      "author": "andmarios",
+      "homepage": "https://github.com/andmarios/google-workspace-skill",
+      "repository": "https://github.com/andmarios/google-workspace-skill",
+      "license": "MIT",
+      "tags": ["google", "gmail", "drive", "docs", "sheets", "calendar"],
+      "category": "productivity",
+      "source": { "type": "git", "url": "https://github.com/andmarios/google-workspace-skill.git" },
+      "permissions": ["network", "credential-access", "remote-fetch"],
+      "popularity": 89,
+      "verified": true,
+      "registry": "community"
+    },
+    {
       "id": "valyu",
       "name": "Valyu",
       "description": "Web search + 36+ paywalled sources (SEC, PubMed, FRED, ChEMBL, ClinicalTrials, ArXiv)",

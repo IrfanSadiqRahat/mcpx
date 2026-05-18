@@ -21,12 +21,12 @@ describe("skill registry", () => {
       "webapp-testing",
       "code-review-and-quality",
       "remotion",
+      "google-workspace",
       "valyu",
       "antigravity-awesome-skills",
       "planetscale",
       "shannon",
       "excalidraw",
-      "mermaid",
     ];
     for (const id of must) {
       const e = await getSkillById(id);
