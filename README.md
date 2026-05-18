@@ -2,9 +2,9 @@
 
 <img src="docs/banner.svg" alt="mcpx — universal MCP server manager" width="820"/>
 
-### the universal MCP server manager
+### the universal AI coding stack manager
 
-**One CLI to install, sync, audit, and orchestrate Model Context Protocol servers across every AI client.**
+**One CLI to install MCP servers AND Claude Code skills, sync configs across every AI client, audit security, and bundle entire stacks as one-line profiles.**
 
 [![CI](https://github.com/IrfanSadiqRahat/mcpx/actions/workflows/ci.yml/badge.svg)](https://github.com/IrfanSadiqRahat/mcpx/actions)
 [![npm](https://img.shields.io/npm/v/mcpx?color=cb3837)](https://www.npmjs.com/package/mcpx)
@@ -20,22 +20,29 @@
 
 ## why mcpx?
 
-MCP exploded. Now you've got server configs scattered across **6 different JSON files** in **6 different formats** across **Claude Desktop, Claude Code, Cursor, Windsurf, VS Code, and Zed**. Smithery wants you to use their cloud. mcp-get only handles one client. `awesome-mcp-servers` is just a list.
+2026 reality: every AI coding agent ships with its own config format. **MCP servers** in 6 different JSON files. **Claude Code skills** scattered across `~/.claude/skills/`. **Plugins** managed by a separate command. Smithery is cloud-only. `ccpi`, `antigravity-awesome-skills`, and `awesome-mcp-servers` each solve one slice.
 
-**`mcpx` is the local-first, terminal-first, no-account CLI that does it all.**
+**`mcpx` is the only local-first, terminal-first CLI that unifies MCP servers + Skills + Profiles in one tool.**
 
 ```bash
-# Install one server into every client you have
+# Install one MCP server into every client you have
 mcpx install github --all
+
+# Install a Claude Code skill (Frontend Design, Shannon, Remotion, etc.)
+mcpx skill install frontend-design
+mcpx skill install shannon
+
+# Activate an entire stack (MCP servers AND skills) with one command
+mcpx profile use design     # frontend-design + react + nextjs + excalidraw + remotion
+mcpx profile use security   # shannon + security-auditor + code-reviewer
+mcpx profile use agent      # ai-engineer + prompt-engineer + mcp-builder + orchestrator
 
 # Sync your Claude Desktop config to every other tool
 mcpx sync --from claude-desktop
 
-# Activate an entire dev stack with one command
-mcpx profile use dev
-
-# Audit a server before you trust it
+# Audit before you trust
 mcpx info playwright
+mcpx skill info shannon
 ```
 
 ---
@@ -44,15 +51,22 @@ mcpx info playwright
 
 | | feature | who else does this? |
 |---|---|---|
+| 🧩 | **MCP + Skills in one CLI** — install both with the same tool | nobody |
 | 🎯 | **Multi-client install** — one command, every editor | nobody |
 | 🔁 | **Cross-client sync** — keep all your clients in lockstep | nobody |
-| 📦 | **Aggregated registry** — official + community + GitHub, dedupe & rank | Smithery (cloud) |
+| 📦 | **Aggregated registries** — 30 MCP servers + 35 verified skills | Smithery (cloud) |
 | 🔒 | **Security audit** — permissions, signatures, dangerous patterns | nobody |
-| 🎨 | **Profiles** — `dev`, `research`, `data`, `ops`, `scrape` presets | nobody |
+| 🎨 | **Profiles bundle MCP + skills** — `dev`, `design`, `security`, `docs`, `spec`, … | nobody |
 | 🩺 | **`doctor`** — diagnose broken setups across all clients | nobody |
 | 🧱 | **`init`** — scaffold new MCP servers (TS or Python) | partial |
 | 💾 | **Local-first** — no account, no cloud, no telemetry | nobody |
 | 🪶 | **Tiny** — < 5 MB install, < 200 ms cold start | — |
+
+### Skills shipped (all verified, real upstream repos)
+
+`frontend-design` · `webapp-testing` · `code-review-and-quality` · `code-simplification` · `security-and-hardening` · `performance-optimization` · `test-driven-development` · `spec-driven-development` · `frontend-ui-engineering` · `browser-testing-with-devtools` · `debugging-and-error-recovery` · `api-and-interface-design` · `git-workflow-and-versioning` · `ci-cd-and-automation` · `documentation-and-adrs` · `planning-and-task-breakdown` · `context-engineering` · `remotion` · `valyu` · `antigravity-awesome-skills` (1,400+ meta) · `awesome-agent-skills` (1,000+ meta) · `claude-skills-263` · `planetscale` · `shannon` · `excalidraw` · `mermaid` · `mcp-excalidraw` · `anthropics-docx` · `anthropics-pdf` · `anthropics-pptx` · `anthropics-xlsx` · `anthropics-canvas-design` · `anthropics-algorithmic-art` · `shipping-and-launch` · `using-agent-skills`
+
+Sources: `anthropics/skills` (official), `addyosmani/agent-skills`, `remotion-dev/skills`, `valyuAI/skills`, `planetscale/claude-plugin`, `unicodeveloper/shannon`, `coleam00/excalidraw-diagram-skill`, `mgranberry/mermaid-diagram-skill`, `VoltAgent/awesome-agent-skills`, `sickn33/antigravity-awesome-skills`, `alirezarezvani/claude-skills`, `yctimlin/mcp_excalidraw`.
 
 ---
 
@@ -239,19 +253,41 @@ Diagnose everything.
 
 Refresh the registry cache.
 
+### `mcpx skill <action> [id]`
+
+Manage Claude Code skills. All install actions clone the **real upstream repo** into `~/.claude/skills/<id>/` (user scope) or `./.claude/skills/<id>/` (project scope) — no fake stubs, no fabricated metadata.
+
+```bash
+mcpx skill search                          # popular skills
+mcpx skill search diagram                  # fuzzy
+mcpx skill search -c security              # filter by category
+mcpx skill info shannon                    # show details + source repo
+mcpx skill install shannon                 # user scope (default)
+mcpx skill install frontend-design --project    # project scope
+mcpx skill list                            # what's installed (user)
+mcpx skill list -s project                 # what's installed (project)
+mcpx skill remove shannon -y
+```
+
+Internally `git clone --depth 1` runs against the verified repo (with optional `subdir` for monorepo skill folders like `anthropics/skills/skills/frontend-design`). A `SKILL.md` is guaranteed at the destination.
+
 ---
 
 ## profiles
 
-Built-in profiles ready to go:
+Built-in profiles bundle **MCP servers + skills** so a single command sets up an entire stack:
 
-| profile | servers |
-|---|---|
-| **`dev`** | filesystem, git, github, context7, fetch |
-| **`research`** | brave-search, exa, tavily, firecrawl, fetch, memory |
-| **`data`** | postgres, sqlite, filesystem, git |
-| **`ops`** | docker, kubernetes, aws, cloudflare, sentry |
-| **`scrape`** | playwright, puppeteer, firecrawl, fetch |
+| profile | MCP servers | skills |
+|---|---|---|
+| **`dev`** | filesystem, git, github, context7, fetch | code-review-and-quality, test-driven-development, debugging-and-error-recovery |
+| **`research`** | brave-search, exa, tavily, firecrawl, fetch, memory | valyu, context-engineering |
+| **`data`** | postgres, sqlite, filesystem, git | planetscale, performance-optimization |
+| **`ops`** | docker, kubernetes, aws, cloudflare, sentry | ci-cd-and-automation, git-workflow-and-versioning, shipping-and-launch |
+| **`scrape`** | playwright, puppeteer, firecrawl, fetch | webapp-testing, browser-testing-with-devtools |
+| **`design`** | filesystem, github | frontend-design, frontend-ui-engineering, excalidraw, mermaid, remotion |
+| **`security`** | filesystem, github | shannon, security-and-hardening, code-review-and-quality |
+| **`docs`** | filesystem, github | anthropics-docx, anthropics-pdf, anthropics-pptx, anthropics-xlsx, documentation-and-adrs |
+| **`spec`** | filesystem, git, github, context7 | spec-driven-development, planning-and-task-breakdown, api-and-interface-design |
 
 Custom profiles are JSON files under `~/.mcpx/profiles/`. Save the current state of any client:
 

@@ -3,6 +3,8 @@ import prompts from "prompts";
 import { BUILTIN_PROFILES, deleteProfile, listProfiles, loadProfile, saveProfile } from "../profiles.js";
 import { getById } from "../registry/index.js";
 import { ALL_CLIENTS, applyToClients, detectClients, getClient } from "../clients/index.js";
+import { getSkillById } from "../skills/registry.js";
+import { installSkill } from "../skills/installer.js";
 import { c, dim, error, info, success, spinner, warn } from "../ui.js";
 import type { ClientId, Profile, ServerSpec } from "../types.js";
 
@@ -16,17 +18,17 @@ async function listAll(): Promise<void> {
   for (const u of userProfiles) builtinNames.delete(u.name);
 
   const table = new Table({
-    head: [c.bold("Name"), c.bold("Source"), c.bold("Servers"), c.bold("Description")],
+    head: [c.bold("Name"), c.bold("Src"), c.bold("MCP"), c.bold("Skills"), c.bold("Description")],
     style: { head: [], border: ["grey"] },
     wordWrap: true,
-    colWidths: [14, 10, 30, 50],
+    colWidths: [12, 9, 4, 6, 56],
   });
   for (const name of builtinNames) {
     const p = BUILTIN_PROFILES[name];
-    table.push([p.name, c.dim("builtin"), p.servers.join(", "), p.description ?? ""]);
+    table.push([p.name, c.dim("builtin"), String(p.servers.length), String(p.skills?.length ?? 0), p.description ?? ""]);
   }
   for (const p of userProfiles) {
-    table.push([p.name, c.cyan("user"), p.servers.join(", "), p.description ?? ""]);
+    table.push([p.name, c.cyan("user"), String(p.servers.length), String(p.skills?.length ?? 0), p.description ?? ""]);
   }
   console.log(table.toString());
 }
@@ -63,6 +65,20 @@ async function use(name: string, opts: { client?: string[]; yes?: boolean }): Pr
       else error(`${entry.id} → ${r.client}: ${r.error}`);
     }
   }
+
+  for (const skid of profile.skills ?? []) {
+    const skill = await getSkillById(skid);
+    if (!skill) { warn(`Skipping unknown skill: ${skid}`); continue; }
+    const spin = spinner(`Installing skill ${skill.name}…`);
+    try {
+      const out = await installSkill(skill, "user");
+      spin.stop();
+      success(`${skill.id} → ${out.path}`);
+    } catch (e) {
+      spin.stop();
+      error(`${skill.id}: ${(e as Error).message}`);
+    }
+  }
 }
 
 async function save(name: string, opts: { client?: string }): Promise<void> {
@@ -91,7 +107,15 @@ async function show(name: string): Promise<void> {
   console.log(c.bold(p.name));
   if (p.description) dim(p.description);
   console.log();
-  for (const s of p.servers) console.log(`  • ${s}`);
+  if (p.servers.length) {
+    console.log(c.bold("MCP servers"));
+    for (const s of p.servers) console.log(`  • ${s}`);
+  }
+  if (p.skills?.length) {
+    console.log();
+    console.log(c.bold("Skills"));
+    for (const s of p.skills) console.log(`  • ${s}`);
+  }
 }
 
 export async function profileCmd(action: string, name?: string, opts: { client?: string[] | string; yes?: boolean } = {}): Promise<void> {

@@ -12,13 +12,14 @@ import { profileCmd } from "./commands/profile.js";
 import { auditCmd } from "./commands/audit.js";
 import { initCmd } from "./commands/init.js";
 import { updateCmd } from "./commands/update.js";
+import { skillCmd } from "./commands/skill.js";
 
 const program = new Command();
 
 program
   .name("mcpx")
   .description("Universal MCP server manager: install, sync, audit, and orchestrate MCP servers across every AI client.")
-  .version("0.1.0")
+  .version("0.2.0")
   .addHelpText("beforeAll", banner());
 
 program
@@ -106,6 +107,17 @@ program
   .command("update")
   .description("Refresh registry cache")
   .action(updateCmd);
+
+program
+  .command("skill <action> [id]")
+  .description("Manage Claude Code skills (search, info, install, list, remove)")
+  .option("-c, --category <cat>", "Filter (for search)")
+  .option("-l, --limit <n>", "Max results", (v) => parseInt(v, 10), 30)
+  .option("-s, --scope <scope>", "user or project", "user")
+  .option("--project", "Shortcut for --scope project")
+  .option("-y, --yes", "Skip confirmations")
+  .option("--json", "Output JSON")
+  .action((action: string, id: string | undefined, opts) => skillCmd(action, id, opts));
 
 program.parseAsync(process.argv).catch((e) => {
   console.error((e as Error).message);

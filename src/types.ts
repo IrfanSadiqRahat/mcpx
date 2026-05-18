@@ -96,8 +96,64 @@ export interface Profile {
   name: string;
   description?: string;
   servers: string[];
+  skills?: string[];
   clients?: ClientId[];
   createdAt: string;
+}
+
+export type SkillCategory =
+  | "design"
+  | "browser"
+  | "review"
+  | "video"
+  | "productivity"
+  | "search"
+  | "meta"
+  | "database"
+  | "security"
+  | "diagram"
+  | "engineering"
+  | "language"
+  | "ai"
+  | "devops"
+  | "testing"
+  | "frontend"
+  | "backend"
+  | "other";
+
+export type SkillSourceType = "git" | "zip" | "npm" | "inline" | "marketplace";
+
+export interface SkillSource {
+  type: SkillSourceType;
+  url?: string;
+  ref?: string;
+  subdir?: string;
+  package?: string;
+}
+
+export interface SkillEntry {
+  id: string;
+  name: string;
+  description: string;
+  author: string;
+  homepage?: string;
+  repository?: string;
+  license?: string;
+  tags: string[];
+  category: SkillCategory;
+  source: SkillSource;
+  permissions?: PermissionFlag[];
+  popularity?: number;
+  verified?: boolean;
+  official?: boolean;
+  requires?: { mcp?: string[]; env?: string[] };
+  registry: "official" | "community" | "antigravity" | "anthropic" | "local";
+}
+
+export interface InstalledSkill {
+  id: string;
+  path: string;
+  scope: "user" | "project";
 }
 
 export interface AuditFinding {
