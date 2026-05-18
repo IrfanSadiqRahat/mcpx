@@ -2,6 +2,22 @@
 
 All notable changes to mcpx will be documented in this file. Format follows [Keep a Changelog](https://keepachangelog.com); versioning follows [SemVer](https://semver.org).
 
+## [0.3.0] - 2026-05-18
+
+### Added
+- `mcpx run <id>` — spawns the MCP server, performs the real JSON-RPC `initialize` handshake, calls `tools/list`, prints the live tool inventory, then kills the process. End-to-end validation without committing to install.
+- `mcpx browse` — interactive fuzzy autocomplete picker for MCP servers (use `--skills` for skills)
+- JSON Schemas (`data/registry.schema.json`, `data/skills.schema.json`) — CI-enforced contract for community PRs
+- `test/schema.test.ts` — validator runs against both bundled registries on every push
+- 8 more verified MCP servers: Chrome DevTools (official), Redis, MongoDB, Linear (official remote SSE), Atlassian (official remote SSE), Perplexity Ask, Neon Postgres, Discord
+- `Formula/mcpx.rb` — Homebrew formula stub
+- `docs/demo.cast` — asciinema demo recording
+- 10/10 must-have skills complete (added `google-workspace` from `andmarios/google-workspace-skill`)
+
+### Changed
+- 37 MCP servers + 36 skills bundled, all verified against real upstream sources
+- Stable `spawn` strategy on Windows (no more DEP0190 deprecation warning)
+
 ## [0.2.0] - 2026-05-18
 
 ### Added

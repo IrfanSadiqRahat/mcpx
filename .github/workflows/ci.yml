@@ -29,4 +29,7 @@ jobs:
           node dist/cli.js search github
           node dist/cli.js info github
           node dist/cli.js doctor
+          node dist/cli.js skill search shannon
+          node dist/cli.js skill info shannon
+          node dist/cli.js profile list
         shell: bash

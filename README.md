@@ -54,11 +54,14 @@ mcpx skill info shannon
 | 🧩 | **MCP + Skills in one CLI** — install both with the same tool | nobody |
 | 🎯 | **Multi-client install** — one command, every editor | nobody |
 | 🔁 | **Cross-client sync** — keep all your clients in lockstep | nobody |
-| 📦 | **Aggregated registries** — 30 MCP servers + 35 verified skills | Smithery (cloud) |
-| 🔒 | **Security audit** — permissions, signatures, dangerous patterns | nobody |
+| ⚡ | **`mcpx run`** — spawn any MCP server, do the real JSON-RPC handshake, list live tools | nobody |
+| 🎮 | **`mcpx browse`** — interactive fuzzy autocomplete picker | partial |
+| 📦 | **Aggregated registries** — 37 MCP servers + 36 verified skills | Smithery (cloud) |
+| 🔒 | **Security audit** — permissions, dangerous patterns, scoring | nobody |
 | 🎨 | **Profiles bundle MCP + skills** — `dev`, `design`, `security`, `docs`, `spec`, … | nobody |
 | 🩺 | **`doctor`** — diagnose broken setups across all clients | nobody |
 | 🧱 | **`init`** — scaffold new MCP servers (TS or Python) | partial |
+| 📐 | **JSON Schemas** — CI-validated registry contract, community PRs auto-checked | nobody |
 | 💾 | **Local-first** — no account, no cloud, no telemetry | nobody |
 | 🪶 | **Tiny** — < 5 MB install, < 200 ms cold start | — |
 
@@ -253,6 +256,31 @@ Diagnose everything.
 
 Refresh the registry cache.
 
+### `mcpx run <id>` *(also aliased as `mcpx test`)*
+
+Spawns the MCP server, sends a real JSON-RPC `initialize` request, calls `tools/list`, prints the tool inventory, then kills the process. Validates that a server actually works — without committing to install it into any client.
+
+```bash
+$ mcpx run memory
+✓ Memory online — 9 tool(s)
+  create_entities — Create multiple new entities in the knowledge graph
+  create_relations — Create multiple new relations between entities
+  add_observations — Add new observations to existing entities
+  delete_entities — Delete multiple entities and their associated relations
+  ...
+```
+
+Useful for: triaging credentials, verifying tool surface before install, checking new servers from PRs, smoke-testing your own MCP server in development.
+
+### `mcpx browse` *(alias `mcpx b`)*
+
+Interactive fuzzy autocomplete picker. Start typing — narrow down — pick — install.
+
+```bash
+mcpx browse              # MCP servers
+mcpx browse --skills     # Claude Code skills
+```
+
 ### `mcpx skill <action> [id]`
 
 Manage Claude Code skills. All install actions clone the **real upstream repo** into `~/.claude/skills/<id>/` (user scope) or `./.claude/skills/<id>/` (project scope) — no fake stubs, no fabricated metadata.
@@ -371,7 +399,9 @@ Pronounced *em-see-pee-ex*. Or just type it; nobody's listening.
 | Profiles | ✅ | ❌ | ❌ | ❌ | ❌ |
 | Scaffold new servers | ✅ | ❌ | ❌ | ❌ | ❌ |
 | Built-in `doctor` | ✅ | ❌ | ❌ | ❌ | ❌ |
-| Catalog size | 30+ curated | 5k+ | small | 17k+ | 200+ |
+| Live MCP handshake (`run`) | ✅ | ❌ | ❌ | ❌ | ❌ |
+| JSON Schema enforced | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Catalog size | 37 MCP + 36 skills, curated & verified | 5k+ | small | 17k+ | 200+ |
 
 We're not trying to be the biggest catalog — we're the **trusted, terminal-first, multi-client power tool**.
 

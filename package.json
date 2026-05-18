@@ -1,6 +1,6 @@
 {
   "name": "mcpx",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "The terminal-first, local-first manager for AI coding stacks. Install MCP servers AND Claude Code skills, sync configs across 6 clients (Claude Desktop, Claude Code, Cursor, Windsurf, VS Code, Zed), audit security, and bundle entire stacks as profiles.",
   "type": "module",
   "bin": {
@@ -11,7 +11,7 @@
     "build": "tsc",
     "dev": "tsx src/cli.ts",
     "start": "node dist/cli.js",
-    "test": "node --test --import tsx test/audit.test.ts test/registry.test.ts test/clients.test.ts test/skills.test.ts",
+    "test": "node --test --import tsx test/audit.test.ts test/registry.test.ts test/clients.test.ts test/skills.test.ts test/schema.test.ts",
     "lint": "tsc --noEmit",
     "prepublishOnly": "npm run build"
   },

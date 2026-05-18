@@ -13,13 +13,15 @@ import { auditCmd } from "./commands/audit.js";
 import { initCmd } from "./commands/init.js";
 import { updateCmd } from "./commands/update.js";
 import { skillCmd } from "./commands/skill.js";
+import { runCmd } from "./commands/run.js";
+import { browseCmd } from "./commands/browse.js";
 
 const program = new Command();
 
 program
   .name("mcpx")
   .description("Universal MCP server manager: install, sync, audit, and orchestrate MCP servers across every AI client.")
-  .version("0.2.0")
+  .version("0.3.0")
   .addHelpText("beforeAll", banner());
 
 program
@@ -107,6 +109,22 @@ program
   .command("update")
   .description("Refresh registry cache")
   .action(updateCmd);
+
+program
+  .command("browse")
+  .alias("b")
+  .description("Interactive fuzzy picker (autocomplete) for installing MCP servers or skills")
+  .option("--skills", "Browse skills instead of MCP servers")
+  .action(browseCmd);
+
+program
+  .command("run <id>")
+  .alias("test")
+  .description("Spawn an MCP server, perform the JSON-RPC handshake, and list its tools")
+  .option("-t, --timeout <ms>", "Handshake timeout in ms", (v) => parseInt(v, 10), 8000)
+  .option("-e, --env <kv...>", "Env vars (KEY=VALUE)")
+  .option("--json", "Output JSON")
+  .action(runCmd);
 
 program
   .command("skill <action> [id]")

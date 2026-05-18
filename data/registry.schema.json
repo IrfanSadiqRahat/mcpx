@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/IrfanSadiqRahat/mcpx/blob/main/data/registry.schema.json",
+  "title": "mcpx MCP server registry",
+  "type": "object",
+  "required": ["version", "updatedAt", "servers"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "updatedAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "servers": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/RegistryEntry" }
+    }
+  },
+  "$defs": {
+    "RegistryEntry": {
+      "type": "object",
+      "required": ["id", "name", "description", "author", "tags", "category", "install", "spec", "permissions", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,40}$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 200 },
+        "author": { "type": "string", "minLength": 1 },
+        "homepage": { "type": "string", "format": "uri" },
+        "repository": { "type": "string", "format": "uri" },
+        "license": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "category": {
+          "type": "string",
+          "enum": ["filesystem", "git", "database", "search", "browser", "memory", "communication", "productivity", "developer", "cloud", "ai", "media", "monitoring", "other"]
+        },
+        "install": {
+          "type": "object",
+          "properties": {
+            "npm": { "type": "object", "required": ["package"], "properties": { "package": { "type": "string" }, "bin": { "type": "string" } } },
+            "pip": { "type": "object", "required": ["package"], "properties": { "package": { "type": "string" }, "bin": { "type": "string" } } },
+            "docker": { "type": "object", "required": ["image"], "properties": { "image": { "type": "string" } } },
+            "binary": { "type": "object" },
+            "remote": { "type": "object", "required": ["url", "type"], "properties": { "url": { "type": "string", "format": "uri" }, "type": { "type": "string", "enum": ["http", "sse"] } } }
+          }
+        },
+        "spec": {
+          "type": "object",
+          "properties": {
+            "command": { "type": "string" },
+            "args": { "type": "array", "items": { "type": "string" } },
+            "env": { "type": "object", "additionalProperties": { "type": "string" } },
+            "url": { "type": "string" },
+            "type": { "type": "string", "enum": ["stdio", "http", "sse"] },
+            "headers": { "type": "object", "additionalProperties": { "type": "string" } }
+          }
+        },
+        "requires": {
+          "type": "object",
+          "properties": {
+            "env": { "type": "array", "items": { "type": "string" } },
+            "node": { "type": "string" },
+            "python": { "type": "string" }
+          }
+        },
+        "permissions": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["filesystem-read", "filesystem-write", "network", "shell-exec", "secrets", "remote-fetch", "credential-access"] }
+        },
+        "popularity": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "verified": { "type": "boolean" },
+        "official": { "type": "boolean" },
+        "source": { "type": "string", "enum": ["official", "smithery", "mcp.so", "awesome", "github", "local"] }
+      }
+    }
+  }
+}
