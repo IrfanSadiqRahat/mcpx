@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="mcpx — universal MCP server manager">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#0b0f17"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="50%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#f472b6"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="640" fill="url(#bg)"/>
+
+  <g opacity="0.08" stroke="#94a3b8" stroke-width="1">
+    <path d="M0 80 H1280" /><path d="M0 160 H1280" /><path d="M0 240 H1280" />
+    <path d="M0 320 H1280" /><path d="M0 400 H1280" /><path d="M0 480 H1280" />
+    <path d="M0 560 H1280" />
+    <path d="M120 0 V640" /><path d="M280 0 V640" /><path d="M440 0 V640" />
+    <path d="M600 0 V640" /><path d="M760 0 V640" /><path d="M920 0 V640" />
+    <path d="M1080 0 V640" />
+  </g>
+
+  <g transform="translate(80,90)" font-family="ui-monospace, 'JetBrains Mono', Menlo, monospace" fill="url(#accent)" filter="url(#glow)">
+    <text x="0" y="0"   font-size="56" font-weight="900">███╗   ███╗ ██████╗██████╗ ██╗  ██╗</text>
+    <text x="0" y="60"  font-size="56" font-weight="900">████╗ ████║██╔════╝██╔══██╗╚██╗██╔╝</text>
+    <text x="0" y="120" font-size="56" font-weight="900">██╔████╔██║██║     ██████╔╝ ╚███╔╝ </text>
+    <text x="0" y="180" font-size="56" font-weight="900">██║╚██╔╝██║██║     ██╔═══╝  ██╔██╗ </text>
+    <text x="0" y="240" font-size="56" font-weight="900">██║ ╚═╝ ██║╚██████╗██║     ██╔╝ ██╗</text>
+    <text x="0" y="300" font-size="56" font-weight="900">╚═╝     ╚═╝ ╚═════╝╚═╝     ╚═╝  ╚═╝</text>
+  </g>
+
+  <text x="80" y="470" font-family="Inter, system-ui, sans-serif" font-size="34" font-weight="700" fill="#e2e8f0">
+    the universal MCP server manager
+  </text>
+  <text x="80" y="510" font-family="Inter, system-ui, sans-serif" font-size="22" fill="#94a3b8">
+    one CLI to install, sync, audit, and orchestrate MCP servers
+  </text>
+  <text x="80" y="540" font-family="Inter, system-ui, sans-serif" font-size="22" fill="#94a3b8">
+    across Claude Desktop · Claude Code · Cursor · Windsurf · VS Code · Zed
+  </text>
+
+  <g transform="translate(80,580)" font-family="ui-monospace, Menlo, monospace" font-size="18" fill="#22d3ee">
+    <rect x="-6" y="-22" rx="6" ry="6" width="280" height="34" fill="#0f172a" stroke="#1f2937"/>
+    <text x="6" y="0">$ npm install -g mcpx</text>
+  </g>
+
+  <g transform="translate(1120,560)" font-family="Inter, sans-serif" font-size="14" fill="#475569">
+    <text>v0.1.0 · MIT</text>
+  </g>
+</svg>

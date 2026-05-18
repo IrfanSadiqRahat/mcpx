@@ -1,0 +1,72 @@
+{
+  "name": "mcpx",
+  "version": "0.1.0",
+  "description": "The terminal-first, multi-client manager for Model Context Protocol (MCP) servers. Install, sync, audit, and orchestrate MCP servers across Claude Desktop, Claude Code, Cursor, Windsurf, VS Code, and Zed.",
+  "type": "module",
+  "bin": {
+    "mcpx": "dist/cli.js"
+  },
+  "main": "dist/cli.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx src/cli.ts",
+    "start": "node dist/cli.js",
+    "test": "node --test --import tsx test/**/*.test.ts",
+    "lint": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "files": [
+    "dist",
+    "data",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "claude-code",
+    "claude-desktop",
+    "cursor",
+    "windsurf",
+    "vscode",
+    "ai",
+    "ai-tools",
+    "cli",
+    "tui",
+    "registry",
+    "marketplace",
+    "anthropic",
+    "llm",
+    "agent",
+    "developer-tools"
+  ],
+  "author": "Irfan Sadiq Rahat",
+  "license": "MIT",
+  "homepage": "https://github.com/IrfanSadiqRahat/mcpx",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IrfanSadiqRahat/mcpx.git"
+  },
+  "bugs": {
+    "url": "https://github.com/IrfanSadiqRahat/mcpx/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "kleur": "^4.1.5",
+    "prompts": "^2.4.2",
+    "ora": "^8.1.1",
+    "cli-table3": "^0.6.5",
+    "fast-fuzzy": "^1.12.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/prompts": "^2.4.9",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
